@@ -20,7 +20,19 @@ const foo = async () => {
 }
 foo()
 ```
-
-
-
-
+# Crear una entidad (tabla)
+Las entidades van dentro de `src/api/entity`, es un archivo por cada entidad y su nombre empieza en mayúsculas. Los ejemplos de https://github.com/typeorm/javascript-example son bastante claros, algo que a mí no me pareció tan claro son los campos que son llaves foráneas, en el caso de la tabla usuarios:
+```javascript
+...
+columns: {
+   id: {...},
+   activo: {...}
+},
+relations: {
+   id_info: {...},
+   id_rol: {...}
+}
+...
+```
+Es decir, los campos que no son llaves foráneas van en `columns` los que sí son van en `relations`.
+[Link al diagrama relacional](https://dbdiagram.io/d/604c115bfcdcb6230b23eff7)
