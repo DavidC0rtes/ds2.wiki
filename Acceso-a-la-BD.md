@@ -10,6 +10,7 @@ TYPEORM_DRIVER_EXTRA={"ssl":"no-verify"}
 TYPEORM_ENTITIES=src/api/entity/*.js // Directorio donde van a estar las entidades (tablas) del proyecto.
 TYPEORM_SYNCHRONIZE=true // Crea todas las entidades si no existen en la BD al momento de conectarse.
 ```
+También pueden usar la db que quieran por si forman otra de prueba en localhost o en algún otro lado, [hay muchas más opciones](https://typeorm.io/#/using-ormconfig/using-environment-variables) que uno le puede pasar.
 # Probar la conexión
 ```javascript
 const typeorm = require('typeorm') // importar typeorm
