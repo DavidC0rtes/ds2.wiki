@@ -1,5 +1,6 @@
 En caso de que nos pidan pruebas, adapté un poco el proyecto, creé una carpeta dentro del backend llamada `tests` para contener todo lo relacionado a pruebas del backend, si hacemos pruebas del front-end estas tendrían que estar dentro de `front`
 
+# Generalidades
 Para hacer las pruebas escogí [jest](https://jestjs.io/) y [supertest](https://github.com/visionmedia/supertest#readme), porque la sintaxis me parece entendible :man_shrugging: , voy a explicar un poco la sintaxis del test que hice y ojalá sirva para los demás si nos toca hacer
 ```javascript
 const typeorm = require('typeorm')
@@ -49,5 +50,7 @@ afterAll(async () => {
     await typeorm.getConnection(config.DBNAME).close()
 })
 ```
-Jest tiene un montón de funciones más, las pueden revisar en los docs. Ahora mismo, hay un problema que no he logrado solucionar, si corren el proyecto con `npm test` se darán cuenta, tampoco entiendo por qué tenemos que volver a especificar la conexión, es probable que ambos estén relacionados. 
+Jest tiene un montón de funciones más, las pueden revisar en los docs. 
+
+Ahora mismo, hay un problema que no he logrado solucionar, si corren el proyecto con `npm test` se darán cuenta, tampoco entiendo por qué tenemos que volver a especificar la conexión, es probable que ambos estén relacionados. 
 
