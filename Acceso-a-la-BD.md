@@ -2,15 +2,46 @@
 En esta parte explico lo que hace `src/api/db.js` para que todos estemos en la misma página.
 Como en el proyecto anterior, la manera que me parece más cómoda y conveniente es un archivo dónde se tengan los datos de acceso, este archivo es secreto y no se sube al repositorio.
 
-Crean un archivo llamado `.env` en la raíz del proyecto, es decir sin entrar a ninguna carpeta, que contenga esto:
-```javascript
-TYPEORM_CONNECTION=postgres
-TYPEORM_URL=esta parte la encuentran en heroku, todos tienen acceso.
-TYPEORM_DRIVER_EXTRA={"ssl":"no-verify"}
-TYPEORM_ENTITIES=src/api/entity/*.js // Directorio donde van a estar las entidades (tablas) del proyecto.
-TYPEORM_SYNCHRONIZE=true // Crea todas las entidades si no existen en la BD al momento de conectarse.
+Crean un archivo llamado `ormconfig.yml` en la raíz del proyecto, es decir sin entrar a ninguna carpeta, que contenga esto:
+```yaml
+local:
+    type: 'postgres'
+    url: 'postgres://user:password@localhost/nombre-base-de-datos'
+    synchronize: true
+    entities: ['./entity/*.js']
+
+produccion:
+    type: 'postgres'
+    url: 'ver heroku'
+    ssl: 'no-verify'
+    entities: ['./entity/*.js']
+
+pruebas:
+    name: "pruebas"
+    type: 'postgres'
+    url: 'ver heroku'
+    ssl: 'no-verify'
+    entities: ['./entity/*.js']
+    synchronize: true
 ```
-También pueden usar la db que quieran por si forman otra de prueba en localhost o en algún otro lado, [hay muchas más opciones](https://typeorm.io/#/using-ormconfig/using-environment-variables) que uno le puede pasar.
+## ¿Por qué?
+Para adaptar el proyecto a un ambiente de pruebas (dado el caso que nos las pidan), lo mejor es tener una bd a parte de pruebas para no tocar los datos en prod. Sin embargo, typeorm no soporta la definición de múltiples conexiones en un `.env` pero si en otros archivos de configuración, probé varios y el que me pareció más entendible fue el de arriba.
+
+No solo es útil para pruebas, también sirve para cambiar rápidamente entre bds, simplemente abren el archivo `/utils/config.js`
+```javascript
+...
+const DBNAME = process.env.NODE_ENV === 'test'
+    ? "pruebas" // BD a la cual conectarse si se ejecuta el proyecto con 'npm test'
+    : "produccion" // BD a la cual conectarse si se ejecuta el proyecto con 'npm start' o 'npm run dev'
+...
+```
+De esta forma si quieren conectarse a una bd local, simplemente configuran los accesos en el `ormconfig.yml` para la conexión y ponen
+```javascript
+const DBNAME = process.env.NODE_ENV === 'test'
+    ? "pruebas" // BD a la cual conectarse si se ejecuta el proyecto con 'npm test'
+    : "local" // BD a la cual conectarse si se ejecuta el proyecto con 'npm start' o 'npm run dev'
+```
+
 # Probar la conexión
 ```javascript
 const typeorm = require('typeorm') // importar typeorm
