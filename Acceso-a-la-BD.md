@@ -29,29 +29,20 @@ Para adaptar el proyecto a un ambiente de pruebas (dado el caso que nos las pida
 
 No solo es útil para pruebas, también sirve para cambiar rápidamente entre bds, simplemente abren el archivo `/utils/config.js`
 ```javascript
-...
-const DBNAME = process.env.NODE_ENV === 'test'
-    ? "pruebas" // BD a la cual conectarse si se ejecuta el proyecto con 'npm test'
-    : "produccion" // BD a la cual conectarse si se ejecuta el proyecto con 'npm start' o 'npm run dev'
-...
+const ConnectionNameHash = {
+    'test': 'local', // npm test
+    'production': 'default', // npm start 
+    'development': 'local', // npm run dev, si quieren usar la db en heroku, cambiar local por produccion
+}
 ```
-De esta forma si quieren conectarse a una bd local, simplemente configuran los accesos en el `ormconfig.yml` para la conexión y ponen
-```javascript
-const DBNAME = process.env.NODE_ENV === 'test'
-    ? "pruebas" // BD a la cual conectarse si se ejecuta el proyecto con 'npm test'
-    : "local" // BD a la cual conectarse si se ejecuta el proyecto con 'npm start' o 'npm run dev'
-```
+`ConnectionNameHash` mapea ambientes de node a nombres de conexión que typeorm usará:
+- Si el proyecto se ejecuta con `npm start` typeorm buscará la conexión de nombre `default`, nunca hagan esto cuando esten desarrollando.
+- Si el proyecto se ejecuta con `npm run dev` typeorm buscará la conexión con nombre `local` o `produccion` depende lo que tengan.
+- Si el proyecto se ejecuta con `npm test` busca una conexión con nombre local.
+
 
 # Probar la conexión
-```javascript
-const typeorm = require('typeorm') // importar typeorm
-// Función asíncrona para probar la conexión
-const foo = async () => {
-  const connection = await typeorm.createConnection() // acá typeorm lee lo que está en .env
-  console.log(typeorm.getConnection()) // si todo sale bien esto imprime varias cosas
-}
-foo()
-```
+`npm run dev` dentro de `api/`, si todo sale bien aparece el mensaje "API corriendo en el puerto 3001"
 # Crear una entidad (tabla)
 Las entidades van dentro de `src/api/entity`, es un archivo por cada entidad y su nombre empieza en mayúsculas. Los ejemplos de https://github.com/typeorm/javascript-example son bastante claros, algo que a mí no me pareció tan claro son los campos que son llaves foráneas, en el caso de la tabla usuarios:
 ```javascript
